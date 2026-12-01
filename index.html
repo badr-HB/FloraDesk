@@ -17,12 +17,16 @@
             </div>
             <div class="space-y-4 px-3 w-full">
                 <p class="text-[#A5A4B9] font-semibold text-[12px] pl-3">ESPACE DE TRAVAIL</p>
-                <input type="button"
-                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
-                    value="Tableau de bord" />
-                <input type="button"
-                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
-                    value="Produits" />
+                <a href="">
+                    <input type="button"
+                        class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                        value="Tableau de bord" />
+                </a>
+                <a href="">
+                    <input type="button"
+                        class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                        value="Produits" />
+                </a>
             </div>
         </div>
     </div>
@@ -37,7 +41,7 @@
             <div class="flex gap-4">
                 <div class="flex items-center gap-3 border border-[#E6EBE3] bg-white rounded-xl w-fit px-5 py-2">
                     <div class="h-3 w-3 border-4 border-[#4F8B5E] bg-[#4F8B5E] rounded-[50%]"></div>
-                    <p class="font-black text-[12px] text-[#7C887E]">Lundi 30 novembre 2026</p>
+                    <p class="font-black text-[15px] text-[#7C887E]" id="day"></p>
                 </div>
                 <input type="button" value="+ Ajouter une plante"
                     class="cursor-pointer font-semibold text-[13px] text-white bg-[#2E6B45] py-3 px-5 rounded-xl" />
@@ -47,46 +51,54 @@
             <div class="bg-white w-fit px-7 py-4 rounded-xl">
                 <div class="flex items-center gap-2">
                     <img src="images/sparkle.png" alt="star icon">
-                    <p class="text-[#7C887E] text-[13px] font-black">Références végétales</p>
+                    <p class="text-[#7C887E] text-[20px] font-black">Références végétales</p>
                 </div>
-                <p class="font-bold text-[27px] text-[#1D2B22] text-center ref"></p>
+                <p class="font-bold text-[46px] text-[#1D2B22] text-center" id="ref"></p>
             </div>
             <div class="bg-white w-fit px-7 py-4 rounded-xl">
                 <div class="flex items-center gap-2">
                     <img src="images/sparkle.png" alt="star icon">
-                    <p class="text-[#7C887E] text-[13px] font-black">Unités en stock</p>
+                    <p class="text-[#7C887E] text-[20px] font-black">Unités en stock</p>
                 </div>
-                <p class="font-bold text-[27px] text-[#1D2B22] text-center unites"></p>
+                <p class="font-bold text-[46px] text-[#1D2B22] text-center" id="unites"></p>
             </div>
             <div class="bg-white w-fit px-7 py-4 rounded-xl">
                 <div class="flex items-center gap-2">
                     <img src="images/sparkle.png" alt="star icon">
-                    <p class="text-[#7C887E] text-[13px] font-black">Valeur de l’inventaire</p>
+                    <p class="text-[#7C887E] text-[20px] font-black">Valeur de l’inventaire</p>
                 </div>
-                <p class="font-bold text-[27px] text-[#1D2B22] text-center price"></p>
+                <p class="font-bold text-[40px] text-[#1D2B22] text-center" id="price"></p>
             </div>
         </div>
         <div class="w-[400px] rounded-2xl bg-[#D4F6D4] py-7 pl-5 space-y-4">
             <p class="font-bold text-[12px] text-[#2E6B45]">MÉTÉO DE LA PÉPINIÈRE</p>
-            <select value="" class="w-[60%] bg-white py-2 rounded-xl font-bold text-[17px] pl-3">
-                <option value="1" class="">agadir,Maroc</option>
-                <option value="2">casablanca,Maroc</option>
+            <select class="w-[60%] bg-white py-2 rounded-xl font-bold text-[17px] pl-3" id="SelectCity">
+                <option value="">choisez une ville</option>
+                <option value="rabat">Rabat</option>
+                <option value="youssoufia">Youssoufia</option>
+                <option value="nador">Nador</option>
+                <option value="safi">Safi</option>
+                <option value="casablanca">Casablanca</option>
+                <option value="agadir">Agadir</option>
+                <option value="marrakesh">Marrakech</option>
+                <option value="meknès">Meknès</option>
+                <option value="ait-melloul">Ait Melloul</option>
+                <option value="inezgane">Inezgane</option>
             </select>
             <div class="flex items-center gap-3">
-                <p class="font-bold text-[45px] text-[#1D2B22]">24°</p>
+                <p class="font-bold text-[45px] text-[#1D2B22]" id="temp"></p>
                 <div class="">
-                    <p class="font-semibold text-[12px]">Ensoleillé</p>
-                    <p class="font-black text-[11px] text-[#7C887E]">Ressenti 26°</p>
+                    <p class="font-semibold text-[16px]" id="sky"></p>
                 </div>
             </div>
             <div class="flex justify-between w-1/2">
                 <div>
                     <p class="font-semibold text-[13px] text-[#7C887E]">VENT</p>
-                    <p class="font-semibold text-[15px]">14 km/h</p>
+                    <p class="font-semibold text-[15px]" id="windspeed"></p>
                 </div>
                 <div>
                     <p class="font-semibold text-[13px] text-[#7C887E]">PRÉCIPITATIONS</p>
-                    <p class="font-semibold text-[15px]">0 mm</p>
+                    <p class="font-semibold text-[15px]" id="rain"></p>
                 </div>
             </div>
         </div>
@@ -113,6 +125,7 @@
     </main>
     <script src="./scripts/script.js"></script>
     <script src="./scripts/display.js"></script>
+    <script src="./scripts/weather.js"></script>
 </body>
 
 </html>

@@ -16,3 +16,6 @@ fetchdata().then((data) => {
     displayunites(data.plants)
     DisplayPriceTotal(data.plants)
 })
+
+
+

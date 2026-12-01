@@ -25,8 +25,8 @@ const displayProducts = (plants) => {
                         <p class="font-bold text-[14px]">${plant.price} dh</p>
                     </div>
                     <div class="flex justify-between">
-                        <input type="button" value="Modifier" class="rounded-xl py-2 px-4 bg-[#21452F] text-white" />
-                        <input type="button" value="Supprimer" class="rounded-xl py-2 px-4 bg-red-500 text-white" />
+                        <input type="button" value="Modifier" class="rounded-xl py-2 px-4 bg-[#21452F] text-white cursor-pointer" />
+                        <input type="button" value="Supprimer" class="rounded-xl py-2 px-4 bg-red-500 text-white cursor-pointer" />
                     </div>
                 </div>
             </div>`
@@ -34,18 +34,30 @@ const displayProducts = (plants) => {
 }
 
 const displayreferences = (data) => {
-    const reference = document.querySelector('.ref')
+    const reference = document.getElementById('ref')
     reference.textContent = `${data.length}`
 }
 
 const displayunites = (data) => {
-    const unites_stock = document.querySelector('.unites')
+    const unites_stock = document.getElementById('unites')
     const total = data.reduce((now,next) => now+next.quantity ,0)
     unites_stock.textContent = `${total}`
 }
 
 const DisplayPriceTotal = (data) => {
-    const prix = document.querySelector('.price')
-    const total = data.reduce((now,next) => now+next.price ,0)
+    const prix = document.getElementById('price')
+    const total = data.reduce((now,next) => now+(next.price*next.quantity) ,0)
     prix.textContent = `${total} DH`
 }
+
+const showDay = () => {
+    const date = document.getElementById('day')
+    const week = new Date().toLocaleString('fr',{weekday:'long'})
+    const day = new Date().toLocaleString('fr',{day:"2-digit"})
+    const month = new Date().toLocaleString('fr',{month:'long'})
+    const year = new Date().toLocaleString('fr',{year:'numeric'})
+    
+    date.textContent = `${week} ${day} ${month} ${year}`
+}
+showDay()
+
