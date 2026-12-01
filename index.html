@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>document title</title>
+</head>
+
+<body class="bg-[#E8F1E7] w-full h-screen flex-1 flex">
+    <div class="w-1/5 h-full">
+        <div class="h-full fixed bg-[#21452F] w-1/6 flex flex-col items-center">
+            <div>
+                <img src="images/FloraDesk Greenhouse Logo (1).png" alt="logo" class="w-60 h-30" />
+            </div>
+            <div class="space-y-4 px-3">
+                <p class="text-[#A5A4B9] font-semibold text-[10px] pl-3">ESPACE DE TRAVAIL</p>
+                <input type="button"
+                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                    value="Vue d’ensemble" />
+                <input type="button"
+                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                    value="Inventaire" />
+                <input type="button"
+                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                    value="Mouvements de stock" />
+                <input type="button"
+                    class="text-[14px] text-white text-semibold hover:bg-[#315F40] py-5 w-full rounded-2xl"
+                    value="Calendrier d’arrosage" />
+            </div>
+        </div>
+    </div>
+
+    <main class=" h-full w-full pt-7 px-5">
+        <div class="w-full flex items-center justify-between">
+            <div>
+                <h1 class="font-bold text-[26px]">Tableau de bord</h1>
+                <p class="font-black text-[13px] text-[#7C887E]">Bonjour ! Voici l’état de votre pépinière aujourd’hui.
+                </p>
+            </div>
+            <div class="flex gap-4">
+                <div class="flex items-center gap-3 border border-[#E6EBE3] bg-white rounded-xl w-fit px-5 py-2">
+                    <div class="h-3 w-3 border-4 border-[#4F8B5E] bg-[#4F8B5E] rounded-[50%]"></div>
+                    <p class="font-black text-[12px] text-[#7C887E]">Lundi 30 novembre 2026</p>
+                </div>
+                <input type="button" value="+ Ajouter une plante"
+                    class="cursor-pointer font-semibold text-[13px] text-white bg-[#2E6B45] py-3 px-5 rounded-xl" />
+            </div>
+        </div>
+        <div class="w-full flex justify-evenly pt-10">
+            <div class="bg-white w-fit px-7 py-4 rounded-xl">
+                <div class="flex items-center gap-2">
+                    <img src="images/sparkle.png" alt="star icon">
+                    <p class="text-[#7C887E] text-[13px] font-black">Références végétales</p>
+                </div>
+                <p class="font-bold text-[27px] text-[#1D2B22] text-center">12505</p>
+            </div>
+            <div class="bg-white w-fit px-7 py-4 rounded-xl">
+                <div class="flex items-center gap-2">
+                    <img src="images/sparkle.png" alt="star icon">
+                    <p class="text-[#7C887E] text-[13px] font-black">Unités en stock</p>
+                </div>
+                <p class="font-bold text-[27px] text-[#1D2B22] text-center">8741</p>
+            </div>
+            <div class="bg-white w-fit px-7 py-4 rounded-xl">
+                <div class="flex items-center gap-2">
+                    <img src="images/sparkle.png" alt="star icon">
+                    <p class="text-[#7C887E] text-[13px] font-black">Valeur de l’inventaire</p>
+                </div>
+                <p class="font-bold text-[27px] text-[#1D2B22] text-center">120 475 DH</p>
+            </div>
+        </div>
+        <div class="w-1/4 rounded-2xl bg-[#D4F6D4] py-7 pl-5 space-y-4">
+            <p class="font-bold text-[12px] text-[#2E6B45]">MÉTÉO DE LA PÉPINIÈRE</p>
+            <select value="" class="w-1/2 bg-white py-2 rounded-xl font-bold text-[17px] pl-3">
+                <option value="1" class="">agadir,Maroc</option>
+                <option value="2">casablanca,Maroc</option>
+            </select>
+            <div class="flex items-center gap-3">
+                <p class="font-bold text-[45px] text-[#1D2B22]">24°</p>
+                <div class="">
+                    <p class="font-semibold text-[12px]">Ensoleillé</p>
+                    <p class="font-black text-[11px] text-[#7C887E]">Ressenti 26°</p>
+                </div>
+            </div>
+            <div class="flex justify-between w-1/2">
+                <div>
+                    <p class="font-semibold text-[13px] text-[#7C887E]">VENT</p>
+                    <p class="font-semibold text-[15px]">14 km/h</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-[13px] text-[#7C887E]">PRÉCIPITATIONS</p>
+                    <p class="font-semibold text-[15px]">0 mm</p>
+                </div>
+            </div>
+        </div>
+        <div>
+            <h2 class="font-bold text-[20px]">Inventaire des plantes</h2>
+            <p class="font-black text-[14px] text-[#7C887E]">Gérez et retrouvez toutes vos références.</p>
+        </div>
+        <div class="w-full flex gap-10">
+            <div class="space-x-2">
+                <input type="search" placeholder="Rechercher par nom commun ou scientifique…"
+                    class="pl-1 bg-white py-3 rounded-xl w-[400px]" />
+                <input type="button" value="search"
+                    class="bg-[#21452F] py-3 px-6 rounded-xl text-white cursor-pointer" />
+            </div>
+            <select id="" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
+                <option value="">Toutes les catégories</option>
+            </select>
+            <select id="" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
+                <option value="">Trier par</option>
+            </select>
+        </div>
+        <div class="border grid grid-cols-4">
+            <div class="h-[390px] w-full border bg-white">
+                <img src="images/monstera-deliciosa-plant-pot_53876-133119.avif" alt="photo" class="h-[60%] w-full">
+                <div>
+                    <div>
+                        <h1>plant title</h1>
+                        <span>available</span>
+                    </div>
+                    <p>exposition</p>
+                    <div>
+                        <p>quantite</p>
+                        <p>prix</p>
+                    </div>
+                    <div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
