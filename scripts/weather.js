@@ -31,18 +31,13 @@ const weatherData = async (latitude, longitude) => {
     }
 }
 
-const temp = document.getElementById('temp')
-const sky = document.getElementById('sky')
-const wind = document.getElementById('windspeed')
-const rain = document.getElementById('rain')
-
-temp.textContent = '0°'
-wind.textContent = '0 km-h'
-sky.textContent = 'none'
-rain.textContent = '0 mm'
-
 
 city.addEventListener('change', () => {
+    const temp = document.getElementById('temp')
+    const sky = document.getElementById('sky')
+    const wind = document.getElementById('windspeed')
+    const rain = document.getElementById('rain')
+
     if (city.value == "") {
         temp.textContent = '0°'
         wind.textContent = '0 km-h'
