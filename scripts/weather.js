@@ -48,7 +48,6 @@ city.addEventListener('change', () => {
     else {
         GeoData(city.value).then((data) => {
             weatherData(data.results[0].latitude, data.results[0].longitude).then((weatherdata) => {
-
                 const weatherCodes = {
                     0: "Ciel dégagé",
                     1: "Principalement dégagé",

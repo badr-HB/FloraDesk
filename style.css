@@ -1,3 +1,20 @@
-*{
+* {
     scroll-behavior: smooth;
+}
+
+.load {
+    transform: rotate(calc(var(--test) * (360deg / 16))) translateY(35px);
+    animation: move 0.3s linear infinite;
+    animation-delay: calc(var(--test) * 0.03s);
+    opacity: 0;
+}
+
+@keyframes move {
+    0% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0
+    }
 }

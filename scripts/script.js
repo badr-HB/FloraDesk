@@ -1,3 +1,4 @@
+
 const fetchdata = async () => {
     try {
         const data = await fetch('plants.json')
@@ -15,6 +16,7 @@ fetchdata().then((data) => {
     displayreferences(data.plants)
     displayunites(data.plants)
     DisplayPriceTotal(data.plants)
+    loadingScreen(true)
 })
 
 

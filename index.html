@@ -10,7 +10,27 @@
 </head>
 
 <body class="bg-[#E8F1E7] w-full h-screen flex-1 flex">
-    <div class="w-1/5 h-full">
+
+    <section id="load-anime" class="w-full h-screen bg-[#E8F1E7] flex justify-center items-center fixed z-1">
+        <span style="--test:1" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:2" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:3" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:4" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:5" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:6" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:7" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:8" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:9" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:10" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:11" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:12" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:13" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:14" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:15" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+        <span style="--test:16" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
+    </section>
+
+    <section class="w-1/5 h-full">
         <div class="h-full fixed bg-[#21452F] w-1/6 flex flex-col items-center space-y-6">
             <div>
                 <img src="images/FloraDesk Greenhouse Logo (1).png" alt="logo" class="w-60 h-30" />
@@ -29,7 +49,7 @@
                 </a>
             </div>
         </div>
-    </div>
+    </section>
 
     <main class=" h-full w-full pt-7 px-5 space-y-10">
         <div class="w-full flex items-center justify-between" id="tableauDeBord">
@@ -88,13 +108,13 @@
             <div class="flex items-center gap-3">
                 <p class="font-bold text-[45px] text-[#1D2B22]" id="temp">0°</p>
                 <div class="">
-                    <p class="font-semibold text-[16px]" id="sky">0 km\h</p>
+                    <p class="font-semibold text-[16px]" id="sky">none</p>
                 </div>
             </div>
             <div class="flex justify-between w-1/2">
                 <div>
                     <p class="font-semibold text-[13px] text-[#7C887E]">VENT</p>
-                    <p class="font-semibold text-[15px]" id="windspeed">none</p>
+                    <p class="font-semibold text-[15px]" id="windspeed">0 km\h</p>
                 </div>
                 <div>
                     <p class="font-semibold text-[13px] text-[#7C887E]">PRÉCIPITATIONS</p>
@@ -126,6 +146,7 @@
     <script src="./scripts/script.js"></script>
     <script src="./scripts/display.js"></script>
     <script src="./scripts/weather.js"></script>
+    <script src="./scripts/reload.js"></script>
 </body>
 
 </html>
