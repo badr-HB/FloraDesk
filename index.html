@@ -11,7 +11,7 @@
 
 <body class="bg-[#E8F1E7] w-full h-screen flex-1 flex">
 
-    <section id="load-anime" class="w-full h-screen bg-[#E8F1E7] flex justify-center items-center fixed z-1">
+    <section id="load-anime" class="w-full h-full bg-[#E8F1E7] flex justify-center items-center fixed z-1">
         <span style="--test:1" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
         <span style="--test:2" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
         <span style="--test:3" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
@@ -127,12 +127,8 @@
             <p class="font-black text-[14px] text-[#7C887E]">Gérez et retrouvez toutes vos références.</p>
         </div>
         <div class="w-full flex gap-10">
-            <div class="space-x-2">
-                <input type="search" placeholder="Rechercher par nom commun ou scientifique…"
-                    class="pl-1 bg-white py-3 rounded-xl w-[400px]" />
-                <input type="button" value="search"
-                    class="bg-[#21452F] py-3 px-6 rounded-xl text-white cursor-pointer" />
-            </div>
+            <input type="search" placeholder="Rechercher par nom commun ou scientifique…"
+                class="pl-1 bg-white py-3 rounded-xl w-[400px]" id="SubmitSearch" />
             <select id="" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
                 <option value="">Toutes les catégories</option>
             </select>
@@ -140,13 +136,14 @@
                 <option value="">Trier par</option>
             </select>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5" id="container">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 relative" id="container">
         </div>
     </main>
     <script src="./scripts/script.js"></script>
     <script src="./scripts/display.js"></script>
     <script src="./scripts/weather.js"></script>
     <script src="./scripts/reload.js"></script>
+    <script src="./scripts/search&filter.js"></script>
 </body>
 
 </html>

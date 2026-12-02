@@ -8,3 +8,4 @@ const loadingScreen = (dataSuccess) => {
         load.innerHTML = `<p class="text-[40px] font-medium">Couldn't get data</p>`
     }
 }
+

@@ -1,23 +1,34 @@
 
-const fetchdata = async () => {
+const fetchdata = async (search) => {
     try {
-        const data = await fetch('plants.json')
+        const data = await fetch('plants.json', { method: 'GET' })
         if (!data.ok) {
             console.log('fetch data failed status code ' + data.status);
         }
-        return data.json()
+        const box = await data.json()
+        if ((typeof search == "string") || search == "") {
+            filterdata(box.plants)
+        }
+        else {
+            return box.plants
+        }
+
     }
     catch (err) {
         console.log(`you got a ${err}`);
     }
 }
-fetchdata().then((data) => {
-    displayProducts(data.plants)
-    displayreferences(data.plants)
-    displayunites(data.plants)
-    DisplayPriceTotal(data.plants)
-    loadingScreen(true)
-})
 
 
+fetchdata()
+    .then((data) => {
+        displayProducts(data)
+        displayreferences(data)
+        displayunites(data)
+        DisplayPriceTotal(data)
+        loadingScreen(true)
+    })
+    .catch(() => {
+        loadingScreen(false)
+    })
 
