@@ -28,7 +28,8 @@ fetchdata()
         DisplayPriceTotal(data)
         loadingScreen(true)
     })
-    .catch(() => {
+    .catch((err) => {
         loadingScreen(false)
+        console.log(err);
     })
 
