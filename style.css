@@ -18,3 +18,10 @@
         opacity: 0
     }
 }
+
+/* input{
+    pointer-events: none;
+}
+#popup input {
+    pointer-events: auto;
+} */
