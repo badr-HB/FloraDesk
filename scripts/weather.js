@@ -3,12 +3,14 @@ const city = document.getElementById('SelectCity')
 const GeoData = async (search) => {
 
     try {
-        const data = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${search}&countryCode=MA`)
+        const data = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${search}&countryCode=MA&count=1`)
         if (!data.ok) {
             console.log("error while fetching geographie, code " + data.status)
         }
 
-        return data.json()
+        const box = await data.json()
+
+        return box.results[0]
     }
     catch (err) {
         console.log(err)
@@ -24,7 +26,9 @@ const weatherData = async (latitude, longitude) => {
         if (!data.ok) {
             console.log("error while fetching weather api, code " + data.status);
         }
-        return data.json()
+        const box = await data.json()
+
+        return box.current
     }
     catch (err) {
         console.log(err);
@@ -47,7 +51,7 @@ city.addEventListener('change', () => {
     }
     else {
         GeoData(city.value).then((data) => {
-            weatherData(data.results[0].latitude, data.results[0].longitude).then((weatherdata) => {
+            weatherData(data.latitude, data.longitude).then((weatherdata) => {
                 const weatherCodes = {
                     0: "Ciel dégagé",
                     1: "Principalement dégagé",
@@ -72,10 +76,10 @@ city.addEventListener('change', () => {
                     99: "Orage avec forte grêle"
                 };
 
-                temp.textContent = `${weatherdata.current.temperature_2m}°`
-                sky.textContent = `${weatherCodes[weatherdata.current.weather_code] || "unknown weather"}`
-                wind.textContent = `${weatherdata.current.wind_speed_10m} km-h`
-                rain.textContent = `${weatherdata.current.precipitation} mm`
+                temp.textContent = `${weatherdata.temperature_2m}°`
+                sky.textContent = `${weatherCodes[weatherdata.weather_code] || "unknown weather"}`
+                wind.textContent = `${weatherdata.wind_speed_10m} km-h`
+                rain.textContent = `${weatherdata.precipitation} mm`
             })
         })
     }

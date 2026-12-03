@@ -1,9 +1,13 @@
+const container = document.getElementById('container')
+
+const displayProductsSingly = (plant) => {
+    createproducts(plant, container)
+}
+
 
 const displayProducts = (plants) => {
+
     try {
-
-        const container = document.getElementById('container')
-
         plants.forEach((plant) => {
             createproducts(plant, container)
         })

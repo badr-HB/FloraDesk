@@ -1,5 +1,5 @@
 const searchbar = document.getElementById("SubmitSearch")
-const container = document.getElementById('container')
+let showMessage = true
 
 const clearPage = async () => {
 
@@ -32,31 +32,35 @@ searchbar.addEventListener('keyup', () => {
     fetchdata(searchbar.value)
     if (searchbar.value == "") {
         clearPage()
+        showMessage = false
     }
 
 })
 searchbar.addEventListener('search', () => {
     clearPage()
+    showMessage = false
 })
 
 const filterdata = (data) => {
+    let temporaryData = []
     try {
-        const FilteredData = data.filter((plant) => {
-            if (searchbar.value == plant.name) {
-                return plant.name
-            }
-            else if (searchbar.value == plant.scientificName) {
-                return plant.scientificName
+        data.forEach((plant) => {
+            if (plant.name.toUpperCase().trim().includes(searchbar.value.toUpperCase().trim())) {
+                showMessage = false
+                temporaryData.push(plant)
             }
         })
 
-        if (FilteredData.length != 0) {
-            container.innerHTML = ""
-            displayProducts(FilteredData)
+
+        if (!showMessage && temporaryData.length != 0) {
+            container.innerHTML = ''
+            showMessage = true
+            displayProducts(temporaryData)
         }
         else {
-            return
+            container.innerHTML = "<p class='text-center text-2xl font-semibold col-span-full'>produit introuvable</p>"
         }
+
     }
     catch (err) {
         console.log(err);
