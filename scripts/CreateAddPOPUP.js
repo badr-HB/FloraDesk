@@ -1,31 +1,52 @@
-const greaterParent = document.createElement('div')
+
+export const greaterParent = document.createElement('div')
 const divParent = document.createElement('div')
 const body = document.querySelector('body')
 body.appendChild(greaterParent)
 greaterParent.appendChild(divParent)
-greaterParent.classList.add('w-full','min-h-full','flex-1','fixed','border','backdrop-blur-sm','hidden')
+greaterParent.classList.add('w-full', 'min-h-full', 'flex-1', 'fixed', 'border', 'backdrop-blur-sm', 'hidden')
 greaterParent.id = 'popup'
-divParent.classList.add('w-[80%]', 'sm:w-[60%]', 'md:w-1/2', 'lg:w-[40%]', 'xl:w-1/4', 'h-[80%]', 'fixed', 'left-1/2', 'top-1/2', '-translate-y-1/2', '-translate-x-1/2', 'rounded-2xl', 'bg-white', 'px-3', 'py-2','flex','flex-col','justify-center')
-const cross = document.createElement('img')
+divParent.classList.add('w-[80%]', 'sm:w-[60%]', 'md:w-1/2', 'lg:w-[40%]', 'xl:w-1/4', 'h-[80%]', 'fixed', 'left-1/2', 'top-1/2', '-translate-y-1/2', '-translate-x-1/2', 'rounded-2xl', 'bg-white', 'px-3', 'py-2', 'flex', 'flex-col', 'justify-center')
+export const cross = document.createElement('img')
 divParent.appendChild(cross)
 cross.src = './images/close.png'
-cross.classList.add('w-6', 'h-6', 'cursor-pointer', 'absolute','right-3','top-3')
+cross.classList.add('w-6', 'h-6', 'cursor-pointer', 'absolute', 'right-3', 'top-3')
+cross.id = 'cross'
 const form = document.createElement('form')
-form.classList.add('space-y-10','w-full','h-fit')
+form.classList.add('space-y-10', 'w-full', 'h-fit')
 divParent.appendChild(form)
+
+const div1 = document.createElement('div')
+form.appendChild(div1)
 const inputName = document.createElement('input')
-form.appendChild(inputName)
+div1.appendChild(inputName)
+form.id = 'plantForm'
 inputName.type = 'text'
 inputName.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 inputName.placeholder = 'nom'
+inputName.name = 'nom'
+const errorname = document.createElement('p')
+errorname.classList.add('text-center', 'text-red-500')
+div1.appendChild(errorname)
+
+const div2 = document.createElement('div')
+form.appendChild(div2)
 const inputscientificName = document.createElement('input')
-form.appendChild(inputscientificName)
+div2.appendChild(inputscientificName)
 inputscientificName.type = 'text'
 inputscientificName.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 inputscientificName.placeholder = 'scientifique nom'
+inputscientificName.name = 'nomscientifique'
+const errorScientifiquename = document.createElement('p')
+errorScientifiquename.classList.add('text-center', 'text-red-500')
+div2.appendChild(errorScientifiquename)
+
+const div3 = document.createElement('div')
+form.appendChild(div3)
 const selectCategory = document.createElement('select')
-selectCategory.classList.add('w-full', 'border-2','border-green-600','rounded-xl')
-form.appendChild(selectCategory)
+selectCategory.id = 'category'
+selectCategory.classList.add('w-full', 'border-2', 'border-green-600', 'rounded-xl')
+div3.appendChild(selectCategory)
 const CategoryOptions0 = document.createElement('option')
 const CategoryOptions1 = document.createElement('option')
 const CategoryOptions2 = document.createElement('option')
@@ -50,9 +71,16 @@ CategoryOptions4.value = "Succulente"
 CategoryOptions4.textContent = "Succulente"
 CategoryOptions5.value = "Plante ornementale"
 CategoryOptions5.textContent = "Plante ornementale"
+const categoryerror = document.createElement('p')
+categoryerror.classList.add('text-red-500', 'text-center')
+div3.appendChild(categoryerror)
+
+const div4 = document.createElement('div')
+form.appendChild(div4)
 const selectExposition = document.createElement('select')
-selectExposition.classList.add('w-full', 'border-2','border-green-600','rounded-xl')
-form.appendChild(selectExposition)
+selectExposition.id = 'exposition'
+selectExposition.classList.add('w-full', 'border-2', 'border-green-600', 'rounded-xl')
+div4.appendChild(selectExposition)
 const ExpositionOptions0 = document.createElement('option')
 const ExpositionOptions1 = document.createElement('option')
 const ExpositionOptions2 = document.createElement('option')
@@ -73,9 +101,15 @@ ExpositionOptions3.value = "Lumière indirecte"
 ExpositionOptions3.textContent = "Lumière indirecte"
 ExpositionOptions4.value = "Ombre"
 ExpositionOptions4.textContent = "Ombre"
+const expositionerror = document.createElement('p')
+expositionerror.classList.add('text-center', 'text-red-500')
+div4.appendChild(expositionerror)
+
+const div5 = document.createElement('div')
+form.appendChild(div5)
 const selectWatering = document.createElement('select')
-selectWatering.classList.add('w-full', 'border-2','border-green-600','rounded-xl')
-form.appendChild(selectWatering)
+selectWatering.classList.add('w-full', 'border-2', 'border-green-600', 'rounded-xl')
+div5.appendChild(selectWatering)
 const WateringOptions0 = document.createElement('option')
 const WateringOptions1 = document.createElement('option')
 const WateringOptions2 = document.createElement('option')
@@ -84,6 +118,7 @@ selectWatering.appendChild(WateringOptions0)
 selectWatering.appendChild(WateringOptions1)
 selectWatering.appendChild(WateringOptions2)
 selectWatering.appendChild(WateringOptions3)
+selectWatering.id = 'water'
 WateringOptions0.value = ''
 WateringOptions0.textContent = 'choisi une Watering'
 WateringOptions1.value = "Fréquent"
@@ -92,18 +127,37 @@ WateringOptions2.value = "Faible"
 WateringOptions2.textContent = "Faible"
 WateringOptions3.value = "Modéré"
 WateringOptions3.textContent = "Modéré"
+const wateringerror = document.createElement('p')
+div5.appendChild(wateringerror)
+wateringerror.classList.add('text-center', 'text-red-500')
+
+const div6 = document.createElement('div')
+form.appendChild(div6)
 const quantity = document.createElement('input')
-form.appendChild(quantity)
+div6.appendChild(quantity)
 quantity.type = 'number'
 quantity.placeholder = 'quantity'
 quantity.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
+quantity.name = 'quantity'
+const quantityerror = document.createElement('p')
+quantityerror.classList.add('text-center', 'text-red-500')
+div6.appendChild(quantityerror)
+
+const div7 = document.createElement('div')
+form.appendChild(div7)
 const price = document.createElement('input')
-form.appendChild(price)
+div7.appendChild(price)
 price.type = 'number'
 price.placeholder = 'price'
 price.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
+price.name = 'prix'
+const priceerror = document.createElement('p')
+priceerror.classList.add('text-center', 'text-red-500')
+div7.appendChild(priceerror)
+
 const submitBtn = document.createElement('input')
 form.appendChild(submitBtn)
 submitBtn.type = 'submit'
 submitBtn.value = 'submit'
-submitBtn.classList.add('border','w-full', 'py-2', 'px-2', 'rounded-xl','cursor-pointer','hover:bg-green-600','hover:border-transparent')
+submitBtn.id = 'submit'
+submitBtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-green-600', 'hover:border-transparent')

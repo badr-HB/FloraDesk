@@ -1,3 +1,4 @@
+let plantsData = []
 
 const fetchdata = async (search) => {
     try {
@@ -7,7 +8,7 @@ const fetchdata = async (search) => {
         }
         const box = await data.json()
         if ((typeof search == "string") || search == "") {
-            filterdata(box.plants)
+            filterdata(plantsData)
         }
         else {
             return box.plants
@@ -22,10 +23,13 @@ const fetchdata = async (search) => {
 
 fetchdata()
     .then((data) => {
-        displayProducts(data)
-        displayreferences(data)
-        displayunites(data)
-        DisplayPriceTotal(data)
+        data.forEach((plant) => {
+            plantsData.push(plant)
+        })
+        displayProducts(plantsData)
+        displayreferences(plantsData)
+        displayunites(plantsData)
+        DisplayPriceTotal(plantsData)
         loadingScreen(true)
     })
     .catch((err) => {
