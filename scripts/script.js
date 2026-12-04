@@ -1,6 +1,8 @@
 let plantsData = []
+import {editFunction} from './editproduct.js'
+import { filterdata } from './search&filter.js'
 
-const fetchdata = async (search) => {
+export const fetchdata = async (search) => {
     try {
         const data = await fetch('plants.json', { method: 'GET' })
         if (!data.ok) {
@@ -30,10 +32,10 @@ fetchdata()
         displayreferences(plantsData)
         displayunites(plantsData)
         DisplayPriceTotal(plantsData)
+        editFunction()
         loadingScreen(true)
     })
     .catch((err) => {
         loadingScreen(false)
         console.log(err);
     })
-

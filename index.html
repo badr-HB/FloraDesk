@@ -8,6 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>document title</title>
 </head>
+
 <body class="bg-[#E8F1E7] w-full h-screen flex-1 flex">
 
     <section id="load-anime" class="w-full h-full bg-[#E8F1E7] flex justify-center items-center fixed z-1">
@@ -63,7 +64,8 @@
                     <p class="font-black text-[15px] text-[#7C887E]" id="day"></p>
                 </div>
                 <input type="button" value="+ Ajouter une plante"
-                    class="cursor-pointer font-semibold text-[13px] text-white bg-[#2E6B45] py-3 px-5 rounded-xl" id="ajoute"/>
+                    class="cursor-pointer font-semibold text-[13px] text-white bg-[#2E6B45] py-3 px-5 rounded-xl"
+                    id="ajoute" />
             </div>
         </div>
         <div class="w-full flex justify-evenly">
@@ -138,16 +140,16 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 relative" id="container">
         </div>
     </main>
-    <script src="./scripts/script.js"></script>
+    <script src="./scripts/script.js" type="module"></script>
     <script src="./scripts/reload.js"></script>
     <script src="./scripts/display.js"></script>
     <script src="./scripts/CreateElementHtml.js"></script>
     <script src="./scripts/weather.js"></script>
-    <script src="./scripts/search&filter.js"></script>
+    <script src="./scripts/search&filter.js" type="module"></script>
     <script src="./scripts/CreateAddPOPUP.js" type="module"></script>
     <script src="./scripts/addProductbtns.js" type="module"></script>
     <script src="./scripts/validationPOPup.js" type="module"></script>
-    
+    <script src="./scripts/editproduct.js" type="module"></script>
 </body>
 
 </html>

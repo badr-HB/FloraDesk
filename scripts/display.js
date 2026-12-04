@@ -41,4 +41,3 @@ const showDay = () => {
     date.textContent = `${week} ${day} ${month} ${year}`
 }
 showDay()
-

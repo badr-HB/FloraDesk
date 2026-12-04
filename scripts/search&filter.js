@@ -1,3 +1,4 @@
+import {fetchdata} from './script.js'
 const searchbar = document.getElementById("SubmitSearch")
 let showMessage = true
 
@@ -41,7 +42,7 @@ searchbar.addEventListener('search', () => {
     showMessage = false
 })
 
-const filterdata = (data) => {
+export const filterdata = (data) => {
     let temporaryData = []
     try {
         data.forEach((plant) => {

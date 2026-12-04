@@ -61,7 +61,7 @@ const createproducts = (plant, container) => {
     divChildThird.appendChild(inputbtn1)
     inputbtn1.type = 'button'
     inputbtn1.value = 'Modifier'
-    inputbtn1.classList.add('rounded-xl', 'py-2', 'px-4', 'bg-[#21452F]', 'text-white', 'cursor-pointer')
+    inputbtn1.classList.add('rounded-xl', 'py-2', 'px-4', 'bg-[#21452F]', 'text-white', 'cursor-pointer','Modifier')
     const inputbtn2 = document.createElement('input')
     divChildThird.appendChild(inputbtn2)
     inputbtn2.type = 'button'
