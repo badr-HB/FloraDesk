@@ -1,10 +1,5 @@
 const container = document.getElementById('container')
 
-const displayProductsSingly = (plant) => {
-    createproducts(plant, container)
-}
-
-
 const displayProducts = (plants) => {
 
     try {

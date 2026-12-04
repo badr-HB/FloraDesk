@@ -25,8 +25,8 @@ inputName.type = 'text'
 inputName.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 inputName.placeholder = 'nom'
 inputName.name = 'nom'
-const errorname = document.createElement('p')
-errorname.classList.add('text-center', 'text-red-500')
+export const errorname = document.createElement('p')
+errorname.classList.add('text-center', 'text-red-500','text-[13px]')
 div1.appendChild(errorname)
 
 const div2 = document.createElement('div')
@@ -37,8 +37,8 @@ inputscientificName.type = 'text'
 inputscientificName.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 inputscientificName.placeholder = 'scientifique nom'
 inputscientificName.name = 'nomscientifique'
-const errorScientifiquename = document.createElement('p')
-errorScientifiquename.classList.add('text-center', 'text-red-500')
+export const errorScientifiquename = document.createElement('p')
+errorScientifiquename.classList.add('text-center', 'text-red-500','text-[12px]')
 div2.appendChild(errorScientifiquename)
 
 const div3 = document.createElement('div')
@@ -71,8 +71,8 @@ CategoryOptions4.value = "Succulente"
 CategoryOptions4.textContent = "Succulente"
 CategoryOptions5.value = "Plante ornementale"
 CategoryOptions5.textContent = "Plante ornementale"
-const categoryerror = document.createElement('p')
-categoryerror.classList.add('text-red-500', 'text-center')
+export const categoryerror = document.createElement('p')
+categoryerror.classList.add('text-red-500', 'text-center','text-[12px]')
 div3.appendChild(categoryerror)
 
 const div4 = document.createElement('div')
@@ -101,8 +101,8 @@ ExpositionOptions3.value = "Lumière indirecte"
 ExpositionOptions3.textContent = "Lumière indirecte"
 ExpositionOptions4.value = "Ombre"
 ExpositionOptions4.textContent = "Ombre"
-const expositionerror = document.createElement('p')
-expositionerror.classList.add('text-center', 'text-red-500')
+export const expositionerror = document.createElement('p')
+expositionerror.classList.add('text-center', 'text-red-500','text-[12px]')
 div4.appendChild(expositionerror)
 
 const div5 = document.createElement('div')
@@ -127,9 +127,9 @@ WateringOptions2.value = "Faible"
 WateringOptions2.textContent = "Faible"
 WateringOptions3.value = "Modéré"
 WateringOptions3.textContent = "Modéré"
-const wateringerror = document.createElement('p')
+export const wateringerror = document.createElement('p')
 div5.appendChild(wateringerror)
-wateringerror.classList.add('text-center', 'text-red-500')
+wateringerror.classList.add('text-center', 'text-red-500','text-[12px]')
 
 const div6 = document.createElement('div')
 form.appendChild(div6)
@@ -139,8 +139,8 @@ quantity.type = 'number'
 quantity.placeholder = 'quantity'
 quantity.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 quantity.name = 'quantity'
-const quantityerror = document.createElement('p')
-quantityerror.classList.add('text-center', 'text-red-500')
+export const quantityerror = document.createElement('p')
+quantityerror.classList.add('text-center', 'text-red-500','text-[12px]')
 div6.appendChild(quantityerror)
 
 const div7 = document.createElement('div')
@@ -151,12 +151,17 @@ price.type = 'number'
 price.placeholder = 'price'
 price.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 price.name = 'prix'
-const priceerror = document.createElement('p')
-priceerror.classList.add('text-center', 'text-red-500')
+export const priceerror = document.createElement('p')
+priceerror.classList.add('text-center', 'text-red-500','text-[12px]')
 div7.appendChild(priceerror)
 
 const submitBtn = document.createElement('input')
-form.appendChild(submitBtn)
+const div8 = document.createElement('div')
+form.appendChild(div8)
+div8.appendChild(submitBtn)
+export const btnerror = document.createElement('p')
+div8.appendChild(btnerror)
+btnerror.classList.add('text-center', 'text-red-500','text-[12px]')
 submitBtn.type = 'submit'
 submitBtn.value = 'submit'
 submitBtn.id = 'submit'

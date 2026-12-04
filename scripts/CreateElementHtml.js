@@ -1,5 +1,4 @@
 const createproducts = (plant, container) => {
-
     const divParent = document.createElement('div')
     container.appendChild(divParent)
     divParent.classList.add('h-[600px]', 'w-full', 'bg-white', 'rounded-2xl')

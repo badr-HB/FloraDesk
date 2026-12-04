@@ -1,4 +1,4 @@
-import { cross, greaterParent } from './CreateAddPOPUP.js'
+import { cross, greaterParent,btnerror } from './CreateAddPOPUP.js'
 
 const add = document.getElementById('ajoute')
 
@@ -8,4 +8,5 @@ add.addEventListener('click', () => {
 
 cross.addEventListener('click', () => {
     greaterParent.classList.add('hidden')
+    btnerror.textContent = ''
 })
