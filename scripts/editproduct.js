@@ -1,12 +1,64 @@
-import {greaterParent} from './CreateAddPOPUP.js'
-
+import { greaterParent, editbtn, quantityerror, priceerror } from './CreateAddPOPUP.js'
+import { plantsData } from './script.js'
+const form = document.getElementById('plantForm');
+let holderID = 0;
 export const editFunction = () => {
-    const Modifier = document.querySelectorAll('.Modifier')
-    Modifier.forEach((edit) => {
-        edit.addEventListener('click', (event) => {
-            greaterParent.classList.remove('hidden')
+    try {
+        const Modifier = document.querySelectorAll('.Modifier')
+        Modifier.forEach((edit) => {
+            edit.addEventListener('click', (event) => {
+                const id = event.currentTarget.parentElement.parentElement.parentElement.dataset.ref
+                form.nom.disabled = true
+                form.nomscientifique.disabled = true
+                const watering = document.getElementById('water')
+                watering.classList.add('hidden')
+                const exposition = document.getElementById('exposition')
+                exposition.classList.add('hidden')
+                editbtn.classList.remove('hidden')
+                greaterParent.classList.remove('hidden')
+                holderID = id
+
+            })
         })
-    })
-    
+
+        editbtn.addEventListener('click', (event) => {
+
+            event.preventDefault()
+            const searchForPlant = plantsData.find((plant) => plant.id == holderID)
+            const quantity = Number(form.quantity.value)
+            const price = Number(form.prix.value)
+            const category = document.getElementById('category')
+            const findmeIndex = plantsData.indexOf(searchForPlant)
+
+
+            if (quantity >= 0) {
+                quantityerror.textContent = ''
+                plantsData[findmeIndex].quantity = `${quantity}`
+            }
+            else {
+                quantityerror.textContent = 'nombre doit etre superrieur que 0'
+                return
+            }
+            // 
+            if (price >= 0) {
+                priceerror.textContent = ''
+                plantsData[findmeIndex].price = `${price}`
+            }
+            else {
+                priceerror.textContent = 'nombre doit etre superrieur que 0'
+                return
+            }
+            if (category.value != "") {
+                plantsData[findmeIndex].category = `${category.value}`
+            }
+            container.innerHTML = ''
+            displayProducts(plantsData)
+        })
+
+    }
+    catch (err) {
+        console.log(err);
+    }
+
 }
 

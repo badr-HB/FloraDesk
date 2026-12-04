@@ -1,7 +1,6 @@
 const container = document.getElementById('container')
 
 const displayProducts = (plants) => {
-
     try {
         plants.forEach((plant) => {
             createproducts(plant, container)

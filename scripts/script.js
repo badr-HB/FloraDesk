@@ -1,4 +1,4 @@
-let plantsData = []
+export let plantsData = []
 import {editFunction} from './editproduct.js'
 import { filterdata } from './search&filter.js'
 

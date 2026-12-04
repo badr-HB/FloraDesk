@@ -41,6 +41,7 @@ const createproducts = (plant, container) => {
     divChild.appendChild(p2)
     p2.textContent = `scientific name : ${plant.scientificName}`
     const p3 = document.createElement('p')
+    divChild.appendChild(p3)
     p3.classList.add('font-black', 'text-[15px]', 'text-[#7C887E]')
     p3.textContent = `watering? ${plant.watering}`
     const divChildSecond = document.createElement('div')
@@ -67,5 +68,4 @@ const createproducts = (plant, container) => {
     inputbtn2.type = 'button'
     inputbtn2.value = 'Supprimer'
     inputbtn2.classList.add('rounded-xl', 'py-2', 'px-4', 'bg-red-500', 'text-white', 'cursor-pointer')
-    
 }

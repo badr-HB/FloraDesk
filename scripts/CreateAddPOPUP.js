@@ -13,7 +13,7 @@ cross.src = './images/close.png'
 cross.classList.add('w-6', 'h-6', 'cursor-pointer', 'absolute', 'right-3', 'top-3')
 cross.id = 'cross'
 const form = document.createElement('form')
-form.classList.add('space-y-10', 'w-full', 'h-fit')
+form.classList.add('space-y-6', 'w-full', 'h-fit')
 divParent.appendChild(form)
 
 const div1 = document.createElement('div')
@@ -155,14 +155,23 @@ export const priceerror = document.createElement('p')
 priceerror.classList.add('text-center', 'text-red-500','text-[12px]')
 div7.appendChild(priceerror)
 
-const submitBtn = document.createElement('input')
+export const submitBtn = document.createElement('input')
 const div8 = document.createElement('div')
 form.appendChild(div8)
 div8.appendChild(submitBtn)
-export const btnerror = document.createElement('p')
-div8.appendChild(btnerror)
-btnerror.classList.add('text-center', 'text-red-500','text-[12px]')
+export const btnerror1 = document.createElement('p')
+div8.appendChild(btnerror1)
+btnerror1.classList.add('text-center', 'text-red-500','text-[12px]')
 submitBtn.type = 'submit'
 submitBtn.value = 'submit'
 submitBtn.id = 'submit'
-submitBtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-green-600', 'hover:border-transparent')
+submitBtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-green-600', 'hover:border-transparent','hidden')
+
+export const editbtn = document.createElement('input')
+const div9 = document.createElement('div')
+form.appendChild(div9)
+div9.appendChild(editbtn)
+editbtn.type = 'submit'
+editbtn.value = 'edit'
+editbtn.id = 'edit'
+editbtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-blue-600', 'hover:border-transparent','hidden')
