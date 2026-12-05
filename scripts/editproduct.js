@@ -1,10 +1,14 @@
 import { greaterParent, editbtn, quantityerror, priceerror } from './CreateAddPOPUP.js'
 import { plantsData } from './script.js'
 const form = document.getElementById('plantForm');
-let holderID = 0;
+let holderID = 0
+let listenerAdded = false
+
 export const editFunction = () => {
     try {
+
         const Modifier = document.querySelectorAll('.Modifier')
+
         Modifier.forEach((edit) => {
             edit.addEventListener('click', (event) => {
                 const id = event.currentTarget.parentElement.parentElement.parentElement.dataset.ref
@@ -17,23 +21,26 @@ export const editFunction = () => {
                 editbtn.classList.remove('hidden')
                 greaterParent.classList.remove('hidden')
                 holderID = id
+                console.log('enter');
+
 
             })
         })
 
-        editbtn.addEventListener('click', (event) => {
+        if (listenerAdded) return
+        listenerAdded = true
 
+        editbtn.addEventListener('click', (event) => {
+            console.log(1);
             event.preventDefault()
             const searchForPlant = plantsData.find((plant) => plant.id == holderID)
             const quantity = Number(form.quantity.value)
             const price = Number(form.prix.value)
             const category = document.getElementById('category')
             const findmeIndex = plantsData.indexOf(searchForPlant)
-
-
             if (quantity >= 0) {
                 quantityerror.textContent = ''
-                plantsData[findmeIndex].quantity = `${quantity}`
+                plantsData[findmeIndex].quantity = quantity
             }
             else {
                 quantityerror.textContent = 'nombre doit etre superrieur que 0'
@@ -42,23 +49,28 @@ export const editFunction = () => {
             // 
             if (price >= 0) {
                 priceerror.textContent = ''
-                plantsData[findmeIndex].price = `${price}`
+                plantsData[findmeIndex].price = price
             }
             else {
                 priceerror.textContent = 'nombre doit etre superrieur que 0'
                 return
             }
             if (category.value != "") {
-                plantsData[findmeIndex].category = `${category.value}`
+                plantsData[findmeIndex].category = category.value
             }
             container.innerHTML = ''
             displayProducts(plantsData)
+            displayreferences(plantsData)
+            displayunites(plantsData)
+            DisplayPriceTotal(plantsData)
+            editFunction()
+            form.reset()
+
         })
 
     }
     catch (err) {
         console.log(err);
     }
-
 }
 

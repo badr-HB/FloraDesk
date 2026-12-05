@@ -1,3 +1,4 @@
+
 const container = document.getElementById('container')
 
 const displayProducts = (plants) => {
@@ -20,7 +21,7 @@ const displayreferences = (data) => {
 
 const displayunites = (data) => {
     const unites_stock = document.getElementById('unites')
-    const total = data.reduce((now, next) => now + next.quantity, 0)
+    const total = data.reduce((now, next) => now + next.quantity , 0)
     unites_stock.textContent = `${total}`
 }
 
@@ -39,4 +40,5 @@ const showDay = () => {
 
     date.textContent = `${week} ${day} ${month} ${year}`
 }
+
 showDay()

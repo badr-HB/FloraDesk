@@ -1,6 +1,7 @@
 import { btnerror1 } from "./CreateAddPOPUP.js"
 import { plantsData } from "./script.js"
 import { validate } from './validationfunction.js'
+import { editFunction } from "./editproduct.js"
 
 const container = document.getElementById('container')
 const btnSubmitForm = document.getElementById('submit')
@@ -8,7 +9,6 @@ let countId = 121
 btnSubmitForm.addEventListener('click', (event) => {
     event.preventDefault()
     try {
-
         const form = document.getElementById('plantForm');
         const nom = form.nom.value.trim()
         const scientifiquenom = form.nomscientifique.value.trim()
@@ -18,7 +18,7 @@ btnSubmitForm.addEventListener('click', (event) => {
         const exposition = document.getElementById('exposition')
         const category = document.getElementById('category')
         const box = validate(nom, scientifiquenom, quantity, price, watering, exposition, category)
-        
+
         if (box) {
 
             const searchFordouble = plantsData.find((plant) => {
@@ -45,15 +45,13 @@ btnSubmitForm.addEventListener('click', (event) => {
                 countId++
                 container.innerHTML = ''
                 displayProducts(plantsData)
+                displayreferences(plantsData)
+                displayunites(plantsData)
+                DisplayPriceTotal(plantsData)
+                editFunction()
                 btnerror1.textContent = 'plant ajouter avec success'
                 btnerror1.classList.replace('text-red-500', 'text-green-500')
-                category.value = ""
-                exposition.value = ""
-                watering.value = ""
-                form.prix.value = ""
-                form.quantity.value = ""
-                form.nomscientifique.value = ""
-                form.nom.value = ""
+                form.reset()
             }
             else {
                 btnerror1.textContent = 'Ce nom déjà existe'
