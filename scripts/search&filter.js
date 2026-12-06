@@ -1,4 +1,6 @@
-import {fetchdata} from './script.js'
+import {fetchdata,plantsData} from './script.js'
+import { editFunction } from './editproduct.js'
+import { deletetheproduct } from './deleteProduct.js'
 const searchbar = document.getElementById("SubmitSearch")
 let showMessage = true
 
@@ -23,7 +25,7 @@ const clearPage = async () => {
                 <span style="--test:16" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
             </div>`
     const searchload = document.getElementById('search-load')
-    const box = await fetchdata()
+    const box = plantsData
     searchload.classList.replace('flex', 'hidden')
     displayProducts(box)
 
@@ -57,6 +59,8 @@ export const filterdata = (data) => {
             container.innerHTML = ''
             showMessage = true
             displayProducts(temporaryData)
+            editFunction()
+            deletetheproduct(data)
         }
         else {
             container.innerHTML = "<p class='text-center text-2xl font-semibold col-span-full'>produit introuvable</p>"

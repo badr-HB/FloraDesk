@@ -1,6 +1,7 @@
 export let plantsData = []
-import {editFunction} from './editproduct.js'
+import { editFunction } from './editproduct.js'
 import { filterdata } from './search&filter.js'
+import { deletetheproduct } from './deleteProduct.js'
 
 export const fetchdata = async (search) => {
     try {
@@ -33,6 +34,7 @@ fetchdata()
         displayunites(plantsData)
         DisplayPriceTotal(plantsData)
         editFunction()
+        deletetheproduct(plantsData)
         loadingScreen(true)
     })
     .catch((err) => {

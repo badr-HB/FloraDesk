@@ -2,6 +2,7 @@ import { btnerror1 } from "./CreateAddPOPUP.js"
 import { plantsData } from "./script.js"
 import { validate } from './validationfunction.js'
 import { editFunction } from "./editproduct.js"
+import { deletetheproduct } from "./deleteProduct.js"
 
 const container = document.getElementById('container')
 const btnSubmitForm = document.getElementById('submit')
@@ -49,6 +50,7 @@ btnSubmitForm.addEventListener('click', (event) => {
                 displayunites(plantsData)
                 DisplayPriceTotal(plantsData)
                 editFunction()
+                deletetheproduct(plantsData)
                 btnerror1.textContent = 'plant ajouter avec success'
                 btnerror1.classList.replace('text-red-500', 'text-green-500')
                 form.reset()

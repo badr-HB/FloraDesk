@@ -67,5 +67,5 @@ const createproducts = (plant, container) => {
     divChildThird.appendChild(inputbtn2)
     inputbtn2.type = 'button'
     inputbtn2.value = 'Supprimer'
-    inputbtn2.classList.add('rounded-xl', 'py-2', 'px-4', 'bg-red-500', 'text-white', 'cursor-pointer')
+    inputbtn2.classList.add('rounded-xl', 'py-2', 'px-4', 'bg-red-500', 'text-white', 'cursor-pointer','Supprimer')
 }

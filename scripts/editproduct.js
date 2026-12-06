@@ -1,10 +1,12 @@
 import { greaterParent, editbtn, quantityerror, priceerror } from './CreateAddPOPUP.js'
+import { deletetheproduct } from './deleteProduct.js';
 import { plantsData } from './script.js'
 const form = document.getElementById('plantForm');
 let holderID = 0
 let listenerAdded = false
 
 export const editFunction = () => {
+
     try {
 
         const Modifier = document.querySelectorAll('.Modifier')
@@ -12,8 +14,8 @@ export const editFunction = () => {
         Modifier.forEach((edit) => {
             edit.addEventListener('click', (event) => {
                 const id = event.currentTarget.parentElement.parentElement.parentElement.dataset.ref
-                form.nom.disabled = true
-                form.nomscientifique.disabled = true
+                form.nom.classList.add('hidden')
+                form.nomscientifique.classList.add('hidden')
                 const watering = document.getElementById('water')
                 watering.classList.add('hidden')
                 const exposition = document.getElementById('exposition')
@@ -21,9 +23,6 @@ export const editFunction = () => {
                 editbtn.classList.remove('hidden')
                 greaterParent.classList.remove('hidden')
                 holderID = id
-                console.log('enter');
-
-
             })
         })
 
@@ -31,7 +30,6 @@ export const editFunction = () => {
         listenerAdded = true
 
         editbtn.addEventListener('click', (event) => {
-            console.log(1);
             event.preventDefault()
             const searchForPlant = plantsData.find((plant) => plant.id == holderID)
             const quantity = Number(form.quantity.value)
@@ -64,6 +62,7 @@ export const editFunction = () => {
             displayunites(plantsData)
             DisplayPriceTotal(plantsData)
             editFunction()
+            deletetheproduct(plantsData)
             form.reset()
 
         })

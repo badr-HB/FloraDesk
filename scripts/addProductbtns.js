@@ -1,4 +1,4 @@
-import { cross, greaterParent, btnerror1, submitBtn, editbtn } from './CreateAddPOPUP.js'
+import { cross, greaterParent, btnerror1, submitBtn, editbtn,errorname,errorScientifiquename,quantityerror,priceerror,categoryerror,expositionerror,wateringerror} from './CreateAddPOPUP.js'
 
 const add = document.getElementById('ajoute')
 
@@ -15,8 +15,15 @@ cross.addEventListener('click', () => {
     btnerror1.textContent = ''
     submitBtn.classList.add('hidden')
     editbtn.classList.add('hidden')
-    form.nom.disabled = false
-    form.nomscientifique.disabled = false
+    form.nom.classList.remove('hidden')
+    form.nomscientifique.classList.remove('hidden')
     watering.classList.remove('hidden')
     exposition.classList.remove('hidden')
+    errorname.textContent = ''
+    errorScientifiquename.textContent = ''
+    quantityerror.textContent = ''
+    priceerror.textContent = ''
+    categoryerror.textContent = ''
+    expositionerror.textContent = ''
+    wateringerror.textContent = ''
 })
