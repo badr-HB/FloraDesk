@@ -1,6 +1,7 @@
 import { greaterParent, editbtn, quantityerror, priceerror } from './CreateAddPOPUP.js'
 import { deletetheproduct } from './deleteProduct.js';
 import { plantsData } from './script.js'
+import { stockData } from './sorting.js';
 const form = document.getElementById('plantForm');
 let holderID = 0
 let listenerAdded = false
@@ -30,15 +31,20 @@ export const editFunction = () => {
         listenerAdded = true
 
         editbtn.addEventListener('click', (event) => {
+            console.log(2);
+            
             event.preventDefault()
             const searchForPlant = plantsData.find((plant) => plant.id == holderID)
+            const searchForPlant2 = stockData.find((plant) => plant.id == holderID)
             const quantity = Number(form.quantity.value)
             const price = Number(form.prix.value)
             const category = document.getElementById('category')
             const findmeIndex = plantsData.indexOf(searchForPlant)
+            const findmeIndex2 = stockData.indexOf(searchForPlant2)
             if (quantity >= 0) {
                 quantityerror.textContent = ''
                 plantsData[findmeIndex].quantity = quantity
+                stockData[findmeIndex].quantity = quantity
             }
             else {
                 quantityerror.textContent = 'nombre doit etre superrieur que 0'
@@ -48,6 +54,7 @@ export const editFunction = () => {
             if (price >= 0) {
                 priceerror.textContent = ''
                 plantsData[findmeIndex].price = price
+                stockData[findmeIndex].price = price
             }
             else {
                 priceerror.textContent = 'nombre doit etre superrieur que 0'
@@ -55,6 +62,7 @@ export const editFunction = () => {
             }
             if (category.value != "") {
                 plantsData[findmeIndex].category = category.value
+                stockData[findmeIndex].category = category.value
             }
             container.innerHTML = ''
             displayProducts(plantsData)

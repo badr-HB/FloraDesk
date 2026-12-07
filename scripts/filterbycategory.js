@@ -1,8 +1,10 @@
 import { plantsData } from "./script.js";
 import { editFunction } from "./editproduct.js";
 import { deletetheproduct } from "./deleteProduct.js";
+import { stockData } from "./sorting.js";
 
 const selectCategory = document.getElementById('ChooseCategory')
+let filt = 0
 
 export const callthese = (plants) => {
     container.innerHTML = ''
@@ -16,25 +18,60 @@ export const callthese = (plants) => {
 
 selectCategory.addEventListener('change', () => {
     if (selectCategory.value == "") {
+        plantsData.splice(0)
+        stockData.forEach((plant) => {
+            plantsData.push(plant)
+        })
         callthese(plantsData)
     }
     else {
-        let filterdata = 0
         if (selectCategory.value == "Aromatique") {
-            filterdata = plantsData.filter((plant) => plant.category == "Aromatique")
+            filt = stockData.filter((plant) => plant.category == "Aromatique")
+            plantsData.splice(0)
+            if (filt) {
+                filt.forEach((plant) => {
+                    plantsData.push(plant)
+                })
+            }
         }
         else if (selectCategory.value == "Plante d'intérieur") {
-            filterdata = plantsData.filter((plant) => plant.category == "Plante d'intérieur")
+            filt = stockData.filter((plant) => plant.category == "Plante d'intérieur")
+            plantsData.splice(0)
+            if (filt) {
+                filt.forEach((plant) => {
+                    plantsData.push(plant)
+                })
+            }
         }
         else if (selectCategory.value == "Arbre fruitier") {
-            filterdata = plantsData.filter((plant) => plant.category == "Arbre fruitier")
+            filt = stockData.filter((plant) => plant.category == "Arbre fruitier")
+            plantsData.splice(0)
+            if (filt) {
+                filt.forEach((plant) => {
+                    plantsData.push(plant)
+                })
+            }
         }
         else if (selectCategory.value == "Succulente") {
-            filterdata = plantsData.filter((plant) => plant.category == "Succulente")
+            filt = stockData.filter((plant) => plant.category == "Succulente")
+            plantsData.splice(0)
+            if (filt) {
+                filt.forEach((plant) => {
+                    plantsData.push(plant)
+                })
+            }
         }
         else if (selectCategory.value == "Plante ornementale") {
-            filterdata = plantsData.filter((plant) => plant.category == "Plante ornementale")
+            filt = stockData.filter((plant) => plant.category == "Plante ornementale")
+            plantsData.splice(0)
+            if (filt) {
+                filt.forEach((plant) => {
+                    plantsData.push(plant)
+                })
+            }
         }
-        callthese(filterdata)
+        console.log(filt);
+        
+        callthese(plantsData)
     }
 })

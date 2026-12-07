@@ -1,4 +1,4 @@
-import {fetchdata,plantsData} from './script.js'
+import { fetchdata, plantsData } from './script.js'
 import { editFunction } from './editproduct.js'
 import { deletetheproduct } from './deleteProduct.js'
 const searchbar = document.getElementById("SubmitSearch")
@@ -28,7 +28,6 @@ const clearPage = async () => {
     const box = plantsData
     searchload.classList.replace('flex', 'hidden')
     displayProducts(box)
-
 }
 
 searchbar.addEventListener('keyup', () => {

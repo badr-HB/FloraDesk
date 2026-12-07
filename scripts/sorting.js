@@ -3,15 +3,23 @@ import { callthese } from "./filterbycategory.js";
 
 const selectSort = document.getElementById('ChooseSorting')
 
-
-selectSort.addEventListener('change', () => {
-    let box = []
-    plantsData.forEach((plant) => {
-        box.push(plant)
+export let stockData = []
+export const stock = (plants) => {
+    plants.forEach((plant) => {
+        stockData.push(plant)
     })
-
-    if (selectSort.value == "fromAtoZ") {
-        box.sort((a, b) => {
+}
+selectSort.addEventListener('change', () => {
+    if (selectSort.value == "") {
+        console.log("entered");
+        plantsData.splice(0)
+        stockData.forEach((element) => {
+            plantsData.push(element)
+        })
+        callthese(plantsData)
+    }
+    else if (selectSort.value == "fromAtoZ") {
+        plantsData.sort((a, b) => {
             if (a.name > b.name) {
                 return 1
             }
@@ -19,10 +27,10 @@ selectSort.addEventListener('change', () => {
                 return -1
             }
         })
-        callthese(box)
+        callthese(plantsData)
     }
     else if (selectSort.value == "fromZtoA") {
-        box.sort((a, b) => {
+        plantsData.sort((a, b) => {
             if (a.name < b.name) {
                 return 1
             }
@@ -30,10 +38,10 @@ selectSort.addEventListener('change', () => {
                 return -1
             }
         })
-        callthese(box)
+        callthese(plantsData)
     }
     else if (selectSort.value == "croissant") {
-        box.sort((a, b) => {
+        plantsData.sort((a, b) => {
             if (a.price > b.price) {
                 return 1
             }
@@ -41,10 +49,10 @@ selectSort.addEventListener('change', () => {
                 return -1
             }
         })
-        callthese(box)
+        callthese(plantsData)
     }
     else if (selectSort.value == "decroissant") {
-        box.sort((a, b) => {
+        plantsData.sort((a, b) => {
             if (a.price < b.price) {
                 return 1
             }
@@ -52,10 +60,10 @@ selectSort.addEventListener('change', () => {
                 return -1
             }
         })
-        callthese(box)
+        callthese(plantsData)
     }
     else if (selectSort.value == "quantity") {
-        box.sort((a, b) => {
+        plantsData.sort((a, b) => {
             if (a.quantity < b.quantity) {
                 return 1
             }
@@ -63,8 +71,6 @@ selectSort.addEventListener('change', () => {
                 return -1
             }
         })
-        callthese(box)
+        callthese(plantsData)
     }
-    console.log(box);
-
 })

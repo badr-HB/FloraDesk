@@ -3,6 +3,7 @@ import { plantsData } from "./script.js"
 import { validate } from './validationfunction.js'
 import { editFunction } from "./editproduct.js"
 import { deletetheproduct } from "./deleteProduct.js"
+import { stockData } from "./sorting.js"
 
 const container = document.getElementById('container')
 const btnSubmitForm = document.getElementById('submit')
@@ -33,6 +34,17 @@ btnSubmitForm.addEventListener('click', (event) => {
 
             if (!searchFordouble) {
                 plantsData.push({
+                    id: `plt-${countId}`,
+                    name: nom,
+                    scientificName: scientifiquenom,
+                    category: category.value,
+                    exposition: exposition.value,
+                    watering: watering.value,
+                    quantity: quantity,
+                    price: price,
+                    image: "./images/cute-cartoon-potted-plant_53876-488375.png"
+                })
+                stockData.push({
                     id: `plt-${countId}`,
                     name: nom,
                     scientificName: scientifiquenom,
