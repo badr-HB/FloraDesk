@@ -118,11 +118,12 @@
                     <p class="font-semibold text-[13px] text-[#7C887E]">VENT</p>
                     <p class="font-semibold text-[15px]" id="windspeed">0 km\h</p>
                 </div>
-                <div>
+                <div class="">
                     <p class="font-semibold text-[13px] text-[#7C887E]">PRÉCIPITATIONS</p>
                     <p class="font-semibold text-[15px]" id="rain">0 mm</p>
                 </div>
             </div>
+            <p class="text-[13px] text-blue-400" id="conseil"></p>
         </div>
         <div>
             <h2 class="font-bold text-[20px]">Inventaire des plantes</h2>
@@ -139,8 +140,13 @@
                 <option value="Succulente">Succulente</option>
                 <option value="Plante ornementale">Plante ornementale</option>
             </select>
-            <select id="" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
+            <select id="ChooseSorting" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
                 <option value="">Trier par</option>
+                <option value="fromAtoZ">A-Z</option>
+                <option value="fromZtoA">Z-A</option>
+                <option value="croissant">prix croissant</option>
+                <option value="decroissant">prix décroissant</option>
+                <option value="quantity">quantity</option>
             </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 relative" id="container">
@@ -159,6 +165,7 @@
     <script src="./scripts/validationfunction.js" type="module"></script>
     <script src="./scripts/deleteProduct.js" type="module"></script>
     <script src="./scripts/filterbycategory.js" type="module"></script>
+    <script src="./scripts/sorting.js" type="module"></script>
 </body>
 
 </html>

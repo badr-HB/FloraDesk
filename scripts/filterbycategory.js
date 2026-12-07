@@ -4,7 +4,7 @@ import { deletetheproduct } from "./deleteProduct.js";
 
 const selectCategory = document.getElementById('ChooseCategory')
 
-const callthese = (plants) => {
+export const callthese = (plants) => {
     container.innerHTML = ''
     displayProducts(plants)
     displayreferences(plants)
