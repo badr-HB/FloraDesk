@@ -6,6 +6,7 @@ const displayProducts = (plants) => {
         plants.forEach((plant) => {
             createproducts(plant, container)
         })
+        
 
     }
     catch (err) {
@@ -16,7 +17,8 @@ const displayProducts = (plants) => {
 
 const displayreferences = (data) => {
     const reference = document.getElementById('ref')
-    reference.textContent = `${data.length}`
+    const filterIt = data.filter((plant) => plant.quantity != 0)
+    reference.textContent = `${filterIt.length}`
 }
 
 const displayunites = (data) => {
