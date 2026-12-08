@@ -1,4 +1,5 @@
 const city = document.getElementById('SelectCity')
+const getitems = JSON.parse(localStorage.getItem('ville'))
 
 const GeoData = async (search) => {
 
@@ -9,7 +10,6 @@ const GeoData = async (search) => {
         }
 
         const box = await data.json()
-
         return box.results[0]
     }
     catch (err) {
@@ -17,6 +17,7 @@ const GeoData = async (search) => {
     }
 
 }
+
 
 const weatherData = async (latitude, longitude) => {
 
@@ -37,13 +38,19 @@ const weatherData = async (latitude, longitude) => {
 
 
 city.addEventListener('change', () => {
+
+    changeweatherdisplay()
+})
+
+const changeweatherdisplay = (item) => {
+
     const temp = document.getElementById('temp')
     const sky = document.getElementById('sky')
     const wind = document.getElementById('windspeed')
     const rain = document.getElementById('rain')
     const conseil = document.getElementById('conseil')
 
-    if (city.value == "") {
+    if (city.value == "" && !item) {
         temp.textContent = '0°'
         wind.textContent = '0 km-h'
         sky.textContent = 'none'
@@ -52,7 +59,14 @@ city.addEventListener('change', () => {
         return
     }
     else {
-        GeoData(city.value).then((data) => {
+        let stock = 0
+        if (item) {
+            stock = item
+        }
+        else {
+            stock = city.value
+        }
+        GeoData(stock).then((data) => {
             weatherData(data.latitude, data.longitude).then((weatherdata) => {
                 const weatherCodes = {
                     0: "Ciel dégagé",
@@ -78,70 +92,29 @@ city.addEventListener('change', () => {
                     99: "Orage avec forte grêle"
                 }
 
-                const weatherAdvice = [
-                    {
-                        min: 0,
-                        max: 0.1,
-                        conseil: "Aucune pluie significative prévue. Profitez du beau temps !"
-                    },
-                    {
-                        min: 0.1,
-                        max: 0.5,
-                        conseil: "Très faibles précipitations. Quelques gouttes peuvent tomber."
-                    },
-                    {
-                        min: 0.5,
-                        max: 1,
-                        conseil: "Quelques gouttes de pluie. Une petite veste peut être utile."
-                    },
-                    {
-                        min: 1,
-                        max: 2.5,
-                        conseil: "Pluie très légère. Prévoyez un parapluie."
-                    },
-                    {
-                        min: 2.5,
-                        max: 5,
-                        conseil: "Pluie légère. Pensez à protéger vos affaires."
-                    },
-                    {
-                        min: 5,
-                        max: 10,
-                        conseil: "Pluie modérée. Limitez les activités en extérieur."
-                    },
-                    {
-                        min: 10,
-                        max: 15,
-                        conseil: "Pluie assez forte. Prévoyez des vêtements imperméables."
-                    },
-                    {
-                        min: 15,
-                        max: 20,
-                        conseil: "Fortes pluies. Soyez prudent lors de vos déplacements."
-                    },
-                    {
-                        min: 20,
-                        max: 30,
-                        conseil: "Très fortes pluies. Évitez les déplacements non essentiels."
-                    },
-                    {
-                        min: 30,
-                        max: Infinity,
-                        conseil: "Précipitations extrêmes ! Attention aux risques d'inondation."
-                    }
-                ]
+                if (weatherdata.precipitation != 0) {
+                    conseil.textContent = `Il pourrait pleuvoir aujourd'hui. Prenez un parapluie et habillez-vous chaudement.`
+                }
+                if (weatherdata.temperature_2m <= 0 || weatherdata.temperature_2m >= 0 && weatherdata.temperature_2m <= 25) {
+                    conseil.textContent = "Il fait très froid aujourd'hui, pensez à bien vous couvrir et à porter des vêtements chauds."
+                }
+                else if (weatherdata.temperature_2m > 25) {
+                    conseil.textContent = "Il va faire chaud aujourd'hui, portez des vêtements légers et pensez à bien vous hydrater."
+                }
 
-                weatherAdvice.forEach((conseils) => {
-                    if (weatherdata.precipitation >= conseils.min && weatherdata.precipitation <= conseils.max) {
-                        conseil.textContent = `${conseils.conseil}`
-                    }
-                })
 
                 temp.textContent = `${weatherdata.temperature_2m}°`
                 sky.textContent = `${weatherCodes[weatherdata.weather_code] || "unknown weather"}`
                 wind.textContent = `${weatherdata.wind_speed_10m} km-h`
                 rain.textContent = `${weatherdata.precipitation} mm`
+                if (city.value != "") {
+                    localStorage.setItem('ville', JSON.stringify(city.value))
+                }
             })
         })
     }
-})
+}
+
+if (getitems) {
+    changeweatherdisplay(getitems)
+}

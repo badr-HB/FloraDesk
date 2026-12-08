@@ -13,21 +13,23 @@ cross.src = './images/close.png'
 cross.classList.add('w-6', 'h-6', 'cursor-pointer', 'absolute', 'right-3', 'top-3')
 cross.id = 'cross'
 const form = document.createElement('form')
+form.id = 'plantForm'
 form.classList.add('space-y-6', 'w-full', 'h-fit')
 divParent.appendChild(form)
+
 
 const div1 = document.createElement('div')
 form.appendChild(div1)
 const inputName = document.createElement('input')
 div1.appendChild(inputName)
-form.id = 'plantForm'
 inputName.type = 'text'
 inputName.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 inputName.placeholder = 'nom'
 inputName.name = 'nom'
 export const errorname = document.createElement('p')
-errorname.classList.add('text-center', 'text-red-500','text-[13px]')
+errorname.classList.add('text-center', 'text-red-500', 'text-[13px]')
 div1.appendChild(errorname)
+
 
 const div2 = document.createElement('div')
 form.appendChild(div2)
@@ -38,7 +40,7 @@ inputscientificName.classList.add('border-2', 'border-green-600', 'w-full', 'py-
 inputscientificName.placeholder = 'scientifique nom'
 inputscientificName.name = 'nomscientifique'
 export const errorScientifiquename = document.createElement('p')
-errorScientifiquename.classList.add('text-center', 'text-red-500','text-[12px]')
+errorScientifiquename.classList.add('text-center', 'text-red-500', 'text-[12px]')
 div2.appendChild(errorScientifiquename)
 
 const div3 = document.createElement('div')
@@ -72,7 +74,7 @@ CategoryOptions4.textContent = "Succulente"
 CategoryOptions5.value = "Plante ornementale"
 CategoryOptions5.textContent = "Plante ornementale"
 export const categoryerror = document.createElement('p')
-categoryerror.classList.add('text-red-500', 'text-center','text-[12px]')
+categoryerror.classList.add('text-red-500', 'text-center', 'text-[12px]')
 div3.appendChild(categoryerror)
 
 const div4 = document.createElement('div')
@@ -102,7 +104,7 @@ ExpositionOptions3.textContent = "Lumière indirecte"
 ExpositionOptions4.value = "Ombre"
 ExpositionOptions4.textContent = "Ombre"
 export const expositionerror = document.createElement('p')
-expositionerror.classList.add('text-center', 'text-red-500','text-[12px]')
+expositionerror.classList.add('text-center', 'text-red-500', 'text-[12px]')
 div4.appendChild(expositionerror)
 
 const div5 = document.createElement('div')
@@ -129,7 +131,7 @@ WateringOptions3.value = "Modéré"
 WateringOptions3.textContent = "Modéré"
 export const wateringerror = document.createElement('p')
 div5.appendChild(wateringerror)
-wateringerror.classList.add('text-center', 'text-red-500','text-[12px]')
+wateringerror.classList.add('text-center', 'text-red-500', 'text-[12px]')
 
 const div6 = document.createElement('div')
 form.appendChild(div6)
@@ -140,7 +142,7 @@ quantity.placeholder = 'quantity'
 quantity.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 quantity.name = 'quantity'
 export const quantityerror = document.createElement('p')
-quantityerror.classList.add('text-center', 'text-red-500','text-[12px]')
+quantityerror.classList.add('text-center', 'text-red-500', 'text-[12px]')
 div6.appendChild(quantityerror)
 
 const div7 = document.createElement('div')
@@ -152,7 +154,7 @@ price.placeholder = 'price'
 price.classList.add('border-2', 'border-green-600', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'focus:outline-none')
 price.name = 'prix'
 export const priceerror = document.createElement('p')
-priceerror.classList.add('text-center', 'text-red-500','text-[12px]')
+priceerror.classList.add('text-center', 'text-red-500', 'text-[12px]')
 div7.appendChild(priceerror)
 
 export const submitBtn = document.createElement('input')
@@ -161,11 +163,11 @@ form.appendChild(div8)
 div8.appendChild(submitBtn)
 export const btnerror1 = document.createElement('p')
 div8.appendChild(btnerror1)
-btnerror1.classList.add('text-center', 'text-red-500','text-[12px]')
+btnerror1.classList.add('text-center', 'text-red-500', 'text-[12px]')
 submitBtn.type = 'submit'
 submitBtn.value = 'submit'
 submitBtn.id = 'submit'
-submitBtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-green-600', 'hover:border-transparent','hidden')
+submitBtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-green-600', 'hover:border-transparent', 'hidden')
 
 export const editbtn = document.createElement('input')
 const div9 = document.createElement('div')
@@ -174,4 +176,4 @@ div9.appendChild(editbtn)
 editbtn.type = 'submit'
 editbtn.value = 'edit'
 editbtn.id = 'edit'
-editbtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-blue-600', 'hover:border-transparent','hidden')
+editbtn.classList.add('border', 'w-full', 'py-2', 'px-2', 'rounded-xl', 'cursor-pointer', 'hover:bg-blue-600', 'hover:border-transparent', 'hidden')

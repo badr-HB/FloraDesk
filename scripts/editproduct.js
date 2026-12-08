@@ -34,12 +34,10 @@ export const editFunction = () => {
             
             event.preventDefault()
             const searchForPlant = plantsData.find((plant) => plant.id == holderID)
-            const searchForPlant2 = stockData.find((plant) => plant.id == holderID)
             const quantity = Number(form.quantity.value)
             const price = Number(form.prix.value)
             const category = document.getElementById('category')
             const findmeIndex = plantsData.indexOf(searchForPlant)
-            const findmeIndex2 = stockData.indexOf(searchForPlant2)
             if (quantity >= 0) {
                 quantityerror.textContent = ''
                 plantsData[findmeIndex].quantity = quantity
