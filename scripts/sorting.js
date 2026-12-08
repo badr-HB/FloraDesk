@@ -11,7 +11,6 @@ export const stock = (plants) => {
 }
 selectSort.addEventListener('change', () => {
     if (selectSort.value == "") {
-        console.log("entered");
         plantsData.splice(0)
         stockData.forEach((element) => {
             plantsData.push(element)

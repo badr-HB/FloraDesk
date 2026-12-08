@@ -31,8 +31,8 @@
         <span style="--test:16" class="w-3 h-3 bg-[#21452F] rounded-[50%] load absolute"></span>
     </section>
 
-    <section class="w-1/5 h-full">
-        <div class="h-full fixed bg-[#21452F] w-1/6 flex flex-col items-center space-y-6">
+    <section class="w-1/5 h-full z-1 xl:block">
+        <div class="h-full fixed bg-[#21452F] lg:w-1/3 w-1/2 xl:w-1/6  flex flex-col items-center space-y-6">
             <div>
                 <img src="images/FloraDesk Greenhouse Logo (1).png" alt="logo" class="w-60 h-30" />
             </div>
@@ -49,17 +49,24 @@
                         value="Produits" />
                 </a>
             </div>
+            <img src="./images/home-access.png" alt="icon"
+                class="w-10 h-10 cursor-pointer absolute bottom-10 right-4 block xl:hidden" id="icon" />
         </div>
     </section>
 
     <main class=" h-full w-full pt-7 px-5 space-y-10">
-        <div class="w-full flex items-center justify-between" id="tableauDeBord">
-            <div>
+        <div class="w-full flex flex-col justify-start space-y-5 lg:flex-row lg:items-center lg:justify-between"
+            id="tableauDeBord">
+            <div class="">
                 <h1 class="font-bold text-[26px]">Tableau de bord</h1>
-                <p class="font-black text-[13px] text-[#7C887E]">Bonjour ! Voici l’état de votre pépinière aujourd’hui.
+                <p class="font-black text-[13px] text-[#7C887E]">Bonjour ! Voici l’état de votre pépinière
+                    aujourd’hui.
                 </p>
+
             </div>
             <div class="flex gap-4">
+                <img src="./images/home-access.png" alt="icon" id="icon2"
+                    class="w-8 h-8 cursor-pointer block xl:hidden">
                 <div class="flex items-center gap-3 border border-[#E6EBE3] bg-white rounded-xl w-fit px-5 py-2">
                     <div class="h-3 w-3 border-4 border-[#4F8B5E] bg-[#4F8B5E] rounded-[50%]"></div>
                     <p class="font-black text-[15px] text-[#7C887E]" id="day"></p>
@@ -69,7 +76,7 @@
                     id="ajoute" />
             </div>
         </div>
-        <div class="w-full flex justify-evenly">
+        <div class="w-full flex flex-col items-center space-y-4 xl:justify-evenly xl:flex-row xl:items-baseline">
             <div class="bg-white w-fit px-7 py-4 rounded-xl">
                 <div class="flex items-center gap-2">
                     <img src="images/sparkle.png" alt="star icon">
@@ -106,6 +113,50 @@
                 <option value="meknès">Meknès</option>
                 <option value="ait-melloul">Ait Melloul</option>
                 <option value="inezgane">Inezgane</option>
+                <option value="tangier">Tanger</option>
+                <option value="tetouan">Tétouan</option>
+                <option value="chefchaouen">Chefchaouen</option>
+                <option value="larache">Larache</option>
+                <option value="kenitra">Kénitra</option>
+                <option value="sale">Salé</option>
+                <option value="temara">Témara</option>
+                <option value="mohammedia">Mohammedia</option>
+                <option value="el-jadida">El Jadida</option>
+                <option value="berrechid">Berrechid</option>
+                <option value="settat">Settat</option>
+                <option value="beni-mellal">Béni Mellal</option>
+                <option value="khouribga">Khouribga</option>
+                <option value="khenifra">Khénifra</option>
+                <option value="azilal">Azilal</option>
+                <option value="oujda">Oujda</option>
+                <option value="berkane">Berkane</option>
+                <option value="taourirt">Taourirt</option>
+                <option value="taza">Taza</option>
+                <option value="fes">Fès</option>
+                <option value="ifrane">Ifrane</option>
+                <option value="meknes">Meknès</option>
+                <option value="errachidia">Errachidia</option>
+                <option value="ouarzazate">Ouarzazate</option>
+                <option value="zagora">Zagora</option>
+                <option value="tinghir">Tinghir</option>
+                <option value="essaouira">Essaouira</option>
+                <option value="chichaoua">Chichaoua</option>
+                <option value="taroudant">Taroudant</option>
+                <option value="tiznit">Tiznit</option>
+                <option value="guelmim">Guelmim</option>
+                <option value="laayoune">Laâyoune</option>
+                <option value="dakhla">Dakhla</option>
+                <option value="smara">Es-Semara</option>
+                <option value="tan-tan">Tan-Tan</option>
+                <option value="sidi-ifni">Sidi Ifni</option>
+                <option value="midelt">Midelt</option>
+                <option value="guercif">Guercif</option>
+                <option value="sidi-slimane">Sidi Slimane</option>
+                <option value="sidi-kacem">Sidi Kacem</option>
+                <option value="beni-ansar">Béni Ansar</option>
+                <option value="fnideq">Fnideq</option>
+                <option value="martil">Martil</option>
+                <option value="m'diq">M'diq</option>
             </select>
             <div class="flex items-center gap-3">
                 <p class="font-bold text-[45px] text-[#1D2B22]" id="temp">0°</p>
@@ -129,25 +180,27 @@
             <h2 class="font-bold text-[20px]">Inventaire des plantes</h2>
             <p class="font-black text-[14px] text-[#7C887E]">Gérez et retrouvez toutes vos références.</p>
         </div>
-        <div class="w-full flex gap-10">
+        <div class="w-full flex flex-col gap-10 lg:flex-row">
             <input type="search" placeholder="Rechercher par nom commun ou scientifique…"
                 class="pl-1 bg-white py-3 rounded-xl w-[400px]" id="SubmitSearch" />
-            <select id="ChooseCategory" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
-                <option value="">Toutes les catégories</option>
-                <option value="Aromatique">Aromatique</option>
-                <option value="Plante d'intérieur">Plante d'intérieur</option>
-                <option value="Arbre fruitier">Arbre fruitier</option>
-                <option value="Succulente">Succulente</option>
-                <option value="Plante ornementale">Plante ornementale</option>
-            </select>
-            <select id="ChooseSorting" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
-                <option value="">Trier par</option>
-                <option value="fromAtoZ">A-Z</option>
-                <option value="fromZtoA">Z-A</option>
-                <option value="croissant">prix croissant</option>
-                <option value="decroissant">prix décroissant</option>
-                <option value="quantity">quantity</option>
-            </select>
+            <div class="w-fit flex gap-10">
+                <select id="ChooseCategory" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+                <select id="ChooseSorting" class="py-2 px-5 bg-white rounded-xl font-black text-[14px] text-[#7C887E]">
+                    <option value="">Trier par</option>
+                    <option value="fromAtoZ">A-Z</option>
+                    <option value="fromZtoA">Z-A</option>
+                    <option value="croissant">prix croissant</option>
+                    <option value="decroissant">prix décroissant</option>
+                    <option value="quantity">quantity</option>
+                </select>
+            </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 relative" id="container">
         </div>
@@ -166,6 +219,34 @@
     <script src="./scripts/deleteProduct.js" type="module"></script>
     <script src="./scripts/filterbycategory.js" type="module"></script>
     <script src="./scripts/sorting.js" type="module"></script>
+    <script>
+        const icon = document.getElementById('icon')
+        const secondIcon = document.getElementById('icon2')
+
+        let toggle = false
+        icon.addEventListener('click', () => {
+            if (!toggle) {
+                icon.parentElement.parentElement.classList.add('hidden')
+                toggle = true
+            }
+            else {
+                icon.parentElement.parentElement.classList.remove('hidden')
+                toggle = false
+            }
+        })
+
+        secondIcon.addEventListener('click', () => {
+            if (!toggle) {
+                icon.parentElement.parentElement.classList.add('hidden')
+                toggle = true
+            }
+            else {
+                icon.parentElement.parentElement.classList.remove('hidden')
+                toggle = false
+            }
+        })
+
+    </script>
 </body>
 
 </html>

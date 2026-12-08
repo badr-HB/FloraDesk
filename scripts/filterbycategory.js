@@ -70,8 +70,6 @@ selectCategory.addEventListener('change', () => {
                 })
             }
         }
-        console.log(filt);
-        
         callthese(plantsData)
     }
 })

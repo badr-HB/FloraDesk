@@ -2,14 +2,14 @@ import { errorname, errorScientifiquename, categoryerror, expositionerror, water
 
 export const validate = (nom, scientifiquenom, quantity, price, watering, exposition, category) => {
 
-    if (/^[A-Za-z]+ ?[A-Za-z]*$/.test(nom) && nom.length >= 4) {
+    if (/[A-Za-z]/.test(nom) && nom.length >= 4) {
         errorname.textContent = ''
     }
     else {
         errorname.textContent = 'Minimum 4 caractères, sans chiffres ni caractères spéciaux'
     }
     // 
-    if (/^[A-Za-z]+ ?[A-Za-z]*$/.test(scientifiquenom) && scientifiquenom.length >= 4) {
+    if (/[A-Za-z]/.test(scientifiquenom) && scientifiquenom.length >= 4) {
         errorScientifiquename.textContent = ''
     }
     else {

@@ -31,7 +31,6 @@ export const editFunction = () => {
         listenerAdded = true
 
         editbtn.addEventListener('click', (event) => {
-            console.log(2);
             
             event.preventDefault()
             const searchForPlant = plantsData.find((plant) => plant.id == holderID)
